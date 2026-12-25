@@ -5,8 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "generate-schemas": "tsx scripts/generate-schemas.ts",
-    "build": "tsx scripts/generate-schemas.ts && next build",
+    "generate-schemas": "tsx scripts/generate-schemas.ts && biome format --write schemas",
+    "build": "pnpm generate-schemas && next build",
     "start": "next start",
     "lint": "biome check ."
   },

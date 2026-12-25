@@ -36,8 +36,12 @@ pnpm lint             # biome check .
 - `description`: one or two sentences summarizing the system. Keep it short; push detail into `*Detail` fields.
 - `approach`: list concrete approach types (`vector`, `graph`, `keyword`, `hybrid`). `hybrid` already implies vector + keyword, so don't list all three.
 - `search`: same principle as `approach`. `hybrid` subsumes `semantic` + `keyword`.
-- `retention` / `duplicateDetection` / other enum-like arrays: check existing entries for consistent terminology before inventing new values.
+- `retention` / `duplicateDetection` / other enum-like arrays: check existing entries for consistent terminology before inventing new values, e.g. `auto-expiry` instead of `age-based`.
 - `*Detail` fields: where the nuance goes. Be specific and cite implementation details.
+- **Every value needs a source.** If you can't link one, leave the field out when it is optional (`maturity`, `*Detail`) and never infer it. For closed-source services use `"Proprietary"` as the language, and say in `notes` when the linked repo doesn't contain the source.
+- **Describe the memory feature, not the whole product.** `duplicateDetection`, `retention` and `webUi` are about stored memories. Deduplicating captured audio, for example, is not memory deduplication.
+- **A main value and its `*Detail` must agree.** If the detail says tags are only filters, `tags` is not a scope.
+- **List the costs in `cons`.** Include paid-only access, plan limits, and license or support restrictions.
 - `pros` / `cons`: be honest. Self-submissions that only list pros will be questioned.
 
 ### Naming collisions

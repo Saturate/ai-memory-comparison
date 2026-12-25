@@ -13,5 +13,6 @@
 - [ ] JSON file is in the correct `data/` subdirectory
 - [ ] `$schema` path is set
 - [ ] `category` matches file location
+- [ ] `pnpm lint` passes
 - [ ] `pnpm build` passes
 - [ ] `slug` matches filename (without `.json`)

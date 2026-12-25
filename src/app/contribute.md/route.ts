@@ -92,7 +92,7 @@ If unclear, ask the user.
 | \`category\` | \`"developer-tools"\` or \`"user-memory"\` (must match file location) |
 | \`search\` | Search methods: \`["semantic"]\`, \`["keyword"]\`, \`["graph"]\`, \`["semantic", "keyword"]\` |
 | \`storage\` | Storage backends: \`["SQLite"]\`, \`["PostgreSQL"]\`, \`["local files"]\`, \`["cloud"]\` |
-| \`*Detail\` fields | One-sentence clarification. Use \`null\` if the main field is self-explanatory |
+| \`*Detail\` fields | One-sentence clarification. Omit the field if the main one is self-explanatory (\`null\` fails validation) |
 | \`pros\` | 3-5 genuine strengths, sourced from code/docs |
 | \`cons\` | 2-3 honest limitations |
 | \`notes\` | Anything that doesn't fit elsewhere |
@@ -127,6 +127,14 @@ If unclear, ask the user.
 | \`selfImproving\` | \`"yes"\` / \`"no"\` / \`"partial"\` — does it consolidate/refine memories? |
 | \`multiTenant\` | \`"yes"\` / \`"no"\` / \`"partial"\` — built for multi-tenant apps? |
 | \`funding\` | Known funding info (e.g., \`"$24M Series A"\`) |
+
+### Accuracy rules
+
+- **Every value needs a source.** If you can't link one, leave the field out when it is optional (\`maturity\`, \`*Detail\`) and never infer it. For closed-source services use \`"Proprietary"\` as the language, and say in \`notes\` when the linked repo doesn't contain the source.
+- **Describe the memory feature, not the whole product.** \`duplicateDetection\`, \`retention\` and \`webUi\` are about stored memories. Deduplicating captured audio, for example, is not memory deduplication.
+- **A main value and its \`*Detail\` must agree.** If the detail says tags are only filters, \`tags\` is not a scope.
+- **Reuse existing terms.** Check the values other entries use before adding one, e.g. \`auto-expiry\` instead of \`age-based\`.
+- **List the costs in \`cons\`.** Include paid-only access, plan limits, and license or support restrictions.
 
 ### File setup
 
@@ -173,7 +181,7 @@ Title: dimension: {field name}
 
 1. Fork ${REPO} (or create a branch if you have write access)
 2. Create the JSON file in the correct \`data/\` subdirectory
-3. Validate: run \`pnpm build\` — this runs schema generation and type checks
+3. Validate: run \`pnpm biome check --write data\` to fix formatting, then \`pnpm lint\` and \`pnpm build\`. CI runs both and both must pass
 4. Open a PR using this template:
 
 \`\`\`markdown
@@ -195,6 +203,7 @@ Add {tool name} to {category}.
 - [ ] JSON file is in the correct \`data/\` subdirectory
 - [ ] \`$schema\` path is set
 - [ ] \`category\` matches file location
+- [ ] \`pnpm lint\` passes
 - [ ] \`pnpm build\` passes
 - [ ] \`slug\` matches filename (without \`.json\`)
 \`\`\`
