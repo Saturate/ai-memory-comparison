@@ -47,6 +47,7 @@
   "cons": [
     "Requires a running server and ClickHouse",
     "Meaningful extraction and synthesized answers require a configured real LLM",
-    "Code-linked memory needs a repository index; changed code calls for rechecking the lesson, not automatic rejection"
-  ]
+    "Code-linked memory needs a repository index; changed code only flags a memory for rechecking, while by default search leaves out one whose linked code is all missing unless it is pinned, locked or verified by a person"
+  ],
+  "notes": "Hosted in the ClickHouse GitHub organization, but the README states it is not an officially supported ClickHouse product."
 }
