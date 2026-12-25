@@ -8,47 +8,23 @@
   "repo": "https://github.com/screenpipe/screenpipe",
   "purl": "pkg:npm/screenpipe-mcp",
   "license": "LicenseRef-Screenpipe-Commercial",
-  "language": [
-    "Rust",
-    "TypeScript"
-  ],
-  "approach": [
-    "relational",
-    "file-based"
-  ],
+  "language": ["Rust", "TypeScript"],
+  "approach": ["relational", "file-based"],
   "approachDetail": "Timestamped screen text, transcripts and memories in local SQLite, with recorded media stored as files; this entry evaluates the local MCP retrieval path.",
   "category": "developer-tools",
-  "search": [
-    "keyword"
-  ],
+  "search": ["keyword"],
   "searchDetail": "FTS5 keyword search plus structured filters for time, app, window, speaker and tags; no semantic-search claim for the MCP path evaluated here.",
-  "storage": [
-    "SQLite",
-    "local files"
-  ],
+  "storage": ["SQLite", "local files"],
   "storageDetail": "Local history by default; optional Data Sync and team sharing add remote copies.",
   "mcpSupport": "yes",
   "mcpDetail": "Official screenpipe-mcp package; desktop Settings > Connections configures the bundled runtime and SCREENPIPE_LOCAL_API_KEY. A running Screenpipe instance is required.",
-  "toolSupport": [
-    "Claude Desktop",
-    "Claude Code",
-    "Cursor",
-    "Any MCP client"
-  ],
+  "toolSupport": ["Claude Desktop", "Claude Code", "Cursor", "Any MCP client"],
   "toolSupportDetail": "Connect a compatible MCP client to the local stdio server; the HTTP transport exposes a smaller tool surface.",
-  "scopes": [
-    "global",
-    "tags"
-  ],
+  "scopes": ["global"],
   "scopesDetail": "Local user history with time/app filters and namespaced person/project/topic tags; tags are retrieval filters, not isolation boundaries.",
-  "duplicateDetection": [
-    "exact"
-  ],
-  "duplicateDetail": "The audio database enforces uniqueness for identical transcription text within the same audio chunk. This is capture-level deduplication, not semantic merging of arbitrary memories.",
-  "retention": [
-    "manual",
-    "age-based"
-  ],
+  "duplicateDetection": ["none"],
+  "duplicateDetail": "Memories are stored without a duplicate check. Captured audio is deduplicated separately: identical transcription text within the same audio chunk is stored once.",
+  "retention": ["manual", "auto-expiry"],
   "retentionDetail": "Manual range deletion and configurable age-based cleanup, with media-only, lean and all-data modes. Plan limits and external copies must be considered separately.",
   "multiUser": "partial",
   "multiUserDetail": "The default server is personal/local. Optional enterprise team tools query enrolled devices with separate team authentication.",
@@ -56,10 +32,7 @@
   "crossMachineDetail": "Optional Data Sync provides synced-devices and search-synced-content for the signed-in user; requires configuration and network access.",
   "webUi": "partial",
   "webUiDetail": "Desktop Tauri app provides timeline, search and settings; not a standalone hosted memory-management web app.",
-  "tokenBudgeting": [
-    "result limit",
-    "character truncation"
-  ],
+  "tokenBudgeting": ["configurable limits"],
   "tokenBudgetingDetail": "search-content limits result count and truncates per-result text (default 1000 characters); this is not a tokenizer-based max_tokens guarantee.",
   "contextInjection": "manual",
   "contextInjectionDetail": "The external assistant calls MCP tools to retrieve history or create/update persistent tagged memories.",
