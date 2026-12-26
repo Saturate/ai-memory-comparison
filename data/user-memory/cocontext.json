@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schemas/user-memory.schema.json",
+  "slug": "cocontext",
+  "name": "CoContext",
+  "description": "Save selected details from an AI conversation and open them in another chat. Invite other people to read or update the same context through their own AI assistants.",
+  "tagline": "Different chats. Same context.",
+  "url": "https://cocontext.app/",
+  "language": ["Python"],
+  "approach": ["document-based"],
+  "approachDetail": "Named contexts contain a Markdown overview, sections and a history of changes. The connected AI assistant selects what to read or write.",
+  "category": "user-memory",
+  "hosting": ["cloud"],
+  "pricing": "free",
+  "pricingDetail": "A compatible AI assistant with remote MCP support and a Google account are required. The assistant’s plan still applies.",
+  "sdks": [],
+  "sdksDetail": "Clients connect over remote MCP at https://mcp.cocontext.app. No dedicated SDK is required.",
+  "scopes": ["context"],
+  "scopesDetail": "Access is granted per context. Each chat can attach multiple contexts and set a separate writing mode for each one.",
+  "temporalAwareness": "partial",
+  "temporalDetail": "The assistant can read a change history and catch up on updates. The service does not infer temporal relationships between facts.",
+  "selfImproving": "no",
+  "selfImprovingDetail": "In Auto mode the connected assistant can update saved information. The service does not independently train or refine memories.",
+  "multiTenant": "yes",
+  "multiTenantDetail": "Accounts can own private contexts and participate in others as editors or viewers.",
+  "search": [],
+  "searchDetail": "Assistants can retrieve the overview, list of sections, selected text and history by context and section. No semantic recall API is advertised.",
+  "storage": ["MongoDB"],
+  "pros": [
+    "Works across separate chats with the same AI assistant or different ones.",
+    "Allows invited participants to collaborate without sharing their original conversations."
+  ],
+  "cons": [
+    "Requires Google sign-in, an online connection and a compatible MCP client.",
+    "People with access can read the saved history of that context."
+  ]
+}
